@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pLWqrQGFwp6cwyrPvFvhy9/8JQvLYWpV5FMuAi8jGBg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ibb.co; frame-src https://player.vimeo.com; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K!THARA · Five Souls · One Sound · Infinite Energy</title>
+<meta name="description" content="K!THARA: Quinteto femenino de cuerdas eléctricas y fusión house/progressive dance. Música instrumental original sin copyright strikes, cápsulas Spotlight y alianzas creativas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#426BFF;
+  --gold:#D4AF37;
+  --gold-soft:#E8C86B;
+  --serif:"Cinzel","Cormorant Garamond",Georgia,serif;
+  --sans:"Inter","Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;
+}
+
+/* MODO OSCURO (Por defecto) */
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#08080C;
+  --card:#12131A;
+  --card-hover:#171923;
+  --silver:#C9CED6;
+  --text:#F4F5F7;
+  --muted:#9AA0AB;
+  --line:rgba(201,206,214,.16);
+  --header-bg:rgba(8,8,12,.90);
+  --hero-glow:rgba(66,107,255,.24);
+  --gold-text:#E8C86B;
+  --gold-heading:#D4AF37;
+  --btn-line-bg:rgba(255,255,255,.03);
+  --shadow:0 20px 50px rgba(0,0,0,.55);
+  --world-fade:#0c0d13;
+}
+
+/* MODO CLARO */
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F6F7FB;
+  --card:#FFFFFF;
+  --card-hover:#EEF1F8;
+  --silver:#1E2433;
+  --text:#121520;
+  --muted:#525B70;
+  --line:rgba(18,21,32,.13);
+  --header-bg:rgba(246,247,251,.92);
+  --hero-glow:rgba(66,107,255,.14);
+  --gold-text:#9A7611;
+  --gold-heading:#9A7611;
+  --btn-line-bg:rgba(18,21,32,.04);
+  --shadow:0 16px 38px rgba(18,21,32,.10);
+  --world-fade:#161926;
+}
+
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:60px 0}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
+h2{font-size:clamp(1.55rem,5vw,2.15rem);color:var(--gold-heading);letter-spacing:.03em}
+.sub{color:var(--muted);margin:10px 0 30px;max-width:64ch;font-size:.98rem}
+
+/* Cintillo de programación semanal */
+.schedule-bar{
+  background:linear-gradient(90deg,rgba(66,107,255,.18),rgba(212,175,55,.18),rgba(66,107,255,.18));
+  border-bottom:1px solid var(--line);
+  text-align:center;
+  padding:8px 14px;
+  font-size:.78rem;
+  letter-spacing:.05em;
+  color:var(--text);
+}
+.schedule-bar strong{color:var(--gold-text);font-weight:700}
+
+/* Cabecera */
+header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:background .25s}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:10px;flex-wrap:wrap;padding:8px 0}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.45rem;text-decoration:none;color:var(--silver);letter-spacing:.06em}
+.logo b{color:var(--blue);font-weight:700}
+.nav-links{display:none;gap:18px;font-size:.86rem;color:var(--silver);font-weight:500}
+.nav-links a{text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--gold-text)}
+
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lang-select, .theme-btn{
+  min-height:36px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:.8rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .2s;
+}
+.lang-select{padding:0 12px}
+.theme-btn{padding:0 12px;display:inline-flex;align-items:center;gap:6px}
+.lang-select:hover, .theme-btn:hover{border-color:var(--blue)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 20px;border-radius:999px;font-weight:600;font-size:.9rem;text-decoration:none;border:1px solid transparent;transition:all .2s;cursor:pointer}
+.btn-sm{min-height:36px;padding:0 14px;font-size:.8rem}
+.btn-gold{background:var(--gold);color:#140f03}
+.btn-gold:hover{background:var(--gold-soft);transform:translateY(-1px)}
+.btn-line{border-color:var(--line);background:var(--btn-line-bg);color:var(--text)}
+.btn-line:hover{border-color:var(--blue);color:var(--blue)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#5a7eff;transform:translateY(-1px)}
+
+/* Hero */
+.hero{padding:44px 0 56px;background:radial-gradient(ellipse 80% 55% at 50% 0%,var(--hero-glow),transparent 70%)}
+.badge-top{display:inline-block;margin:0 auto 14px;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.10);color:var(--gold-text);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.hero-head{text-align:center}
+.hero h1{font-size:clamp(2.7rem,11vw,5.2rem);color:var(--silver);letter-spacing:.06em;text-shadow:0 0 36px rgba(66,107,255,.28)}
+.hero h1 b{color:var(--blue)}
+.lema{font-family:var(--serif);color:var(--gold-heading);font-size:clamp(1.05rem,3.6vw,1.35rem);margin:12px 0 6px}
+.tag{color:var(--muted);font-size:.84rem;letter-spacing:.12em;margin:0 0 28px}
+.video{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#12131A,#1b2140 60%,#12131A);display:grid;place-items:center;box-shadow:var(--shadow)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play-wrap{text-align:center;padding:20px}
+.play{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;background:rgba(8,8,12,.65);transition:transform .2s,background .2s}
+.video:hover .play{transform:scale(1.06);background:rgba(212,175,55,.18)}
+.play::after{content:"";border-left:22px solid var(--gold);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.video small{display:block;color:#F4F5F7;font-size:.85rem}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+
+/* Barra de credenciales */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:34px}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px;text-align:center}
+.stat-card strong{display:block;font-family:var(--serif);color:var(--gold-heading);font-size:1.12rem}
+.stat-card span{font-size:.8rem;color:var(--muted)}
+
+/* Carruseles */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 14px;margin:0 -20px;scrollbar-width:thin}
+.rail>*{scroll-snap-align:start;flex:0 0 auto}
+.member{width:min(64vw,204px);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.member:hover{transform:translateY(-3px)}
+.member.center{border-color:var(--gold)}
+.ph{aspect-ratio:3/4;display:grid;place-items:center;background:linear-gradient(160deg,var(--c) 0%,#0c0d13 85%);position:relative}
+.ph span{font-family:var(--serif);font-size:3rem;color:rgba(255,255,255,.9)}
+.ph em{position:absolute;bottom:8px;left:10px;font-style:normal;font-size:.72rem;color:rgba(255,255,255,.72)}
+.info{padding:14px 15px 18px;border-top:3px solid var(--c)}
+.info h3{font-size:1.1rem;color:var(--text)}
+.info .rol{color:var(--gold-text);font-size:.8rem;margin:3px 0 8px;font-weight:600}
+.info p{margin:0;font-size:.85rem;color:var(--muted);font-style:italic}
+
+/* Catálogo de Música */
+.section-alt{background:var(--card)}
+[data-theme="light"] .section-alt{background:#ECEFF7}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filter-btn{background:var(--card);border:1px solid var(--line);color:var(--text);padding:7px 15px;border-radius:999px;font-size:.82rem;font-weight:500;cursor:pointer;transition:all .2s}
+.filter-btn.active,.filter-btn:hover{border-color:var(--gold);color:var(--gold-text);background:rgba(212,175,55,.10)}
+.tracks{display:grid;grid-template-columns:1fr;gap:14px}
+.track{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:border-color .2s,background .2s}
+.track:hover{border-color:rgba(212,175,55,.55);background:var(--card-hover)}
+.track-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.track-badge{font-size:.72rem;padding:3px 10px;border-radius:999px;background:rgba(66,107,255,.15);color:var(--blue);border:1px solid rgba(66,107,255,.35);white-space:nowrap;font-weight:600}
+[data-theme="dark"] .track-badge{color:#9bb3ff}
+.track-badge.spotlight{background:rgba(212,175,55,.15);color:var(--gold-text);border-color:rgba(212,175,55,.4)}
+.track h3{font-size:1.1rem;color:var(--text)}
+.track-meta{font-size:.81rem;color:var(--muted);margin-top:4px}
+.track-desc{font-size:.88rem;color:var(--text);opacity:.88;margin:0}
+.track-actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+
+/* Shorts y Cápsulas Spotlight */
+.short{width:min(48vw,212px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;transition:transform .2s}
+.short:hover{transform:translateY(-3px)}
+.short .ph{aspect-ratio:9/16;border-radius:10px;background:linear-gradient(170deg,var(--c),#0c0d13 82%)}
+.short .ph::after{content:"";border-left:16px solid rgba(255,255,255,.92);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.short strong{display:block;margin:10px 2px 2px;font-size:.9rem;color:var(--text)}
+.short p{margin:0 2px;font-size:.78rem;color:var(--muted)}
+
+/* Invitadas */
+.guests-grid{display:grid;gap:16px}
+.guest-group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.guest-group h3{font-size:1.08rem;color:var(--gold-heading);margin-bottom:6px}
+.guest-group p{margin:0 0 14px;font-size:.88rem;color:var(--muted)}
+.guests{display:flex;flex-wrap:wrap;gap:9px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border:1px solid var(--line);border-radius:999px;background:var(--btn-line-bg);font-size:.84rem;font-weight:500;color:var(--text)}
+.chip i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+
+/* Worlds */
+.worlds{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.world{min-height:140px;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;border:1px solid var(--line);background:linear-gradient(200deg,var(--c),var(--world-fade) 78%);transition:transform .2s,border-color .2s;color:#F4F5F7}
+.world:hover{transform:translateY(-2px);border-color:var(--gold-soft)}
+.world:first-child{grid-column:1/-1;min-height:170px}
+.world h3{font-size:1.2rem;color:#fff}
+.world span{font-size:.82rem;color:#E2E6F0}
+
+/* CTA doble */
+.cta2{display:grid;gap:16px}
+.box{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.box.featured{border-color:rgba(212,175,55,.55)}
+.box h3{font-size:1.25rem;margin-bottom:10px;color:var(--text)}
+.box p{margin:0 0 18px;color:var(--muted);font-size:.94rem}
+.box ul{margin:0 0 22px;padding-left:18px;color:var(--text);opacity:.9;font-size:.88rem}
+.box li{margin-bottom:6px}
+.box-btns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Pie */
+footer{border-top:1px solid var(--line);padding:40px 0 52px;color:var(--muted);font-size:.86rem}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:16px}
+footer a{text-decoration:none;color:var(--silver);font-weight:500}
+footer a:hover{color:var(--gold-text)}
+
+
+/* Fotos de integrantes y grupo */
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.group-photo{margin:0 0 26px;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:var(--card)}
+.group-photo img{display:block;width:100%;height:auto}
+.video iframe{background:#000}
+
+
+/* Shorts de YouTube y mundos con imagen */
+.short{width:min(62vw,250px)}
+.yt{aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#000}
+.yt iframe{display:block;width:100%;height:100%;border:0}
+.short p a{color:var(--gold-text);text-decoration:none;font-weight:600}
+.short p a:hover{text-decoration:underline}
+.world{background:linear-gradient(to top,rgba(8,8,12,.85),rgba(8,8,12,.05) 65%),var(--img,none) center/cover no-repeat,linear-gradient(200deg,var(--c),var(--world-fade) 78%)}
+
+
+/* Botones Spotlight */
+.spot-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.spot-btn{position:relative;display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:16px;text-decoration:none;color:var(--text);border:1px solid rgba(212,175,55,.55);background:linear-gradient(135deg,rgba(66,107,255,.20),rgba(212,175,55,.14));overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.spot-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.spot-btn:hover,.spot-btn:focus-visible{transform:translateY(-3px);border-color:var(--gold-soft);box-shadow:0 0 0 1px var(--gold-soft),0 14px 34px rgba(66,107,255,.35)}
+.spot-btn:hover::before,.spot-btn:focus-visible::before{transform:translateX(120%)}
+.spot-btn:active{transform:translateY(0) scale(.98)}
+.spot-play{flex:0 0 auto;width:54px;height:54px;border-radius:50%;background:var(--gold);display:grid;place-items:center;transition:background .2s,transform .2s}
+.spot-play::after{content:"";border-left:16px solid #140f03;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.spot-btn:hover .spot-play{background:var(--blue);transform:scale(1.08)}
+.spot-btn:hover .spot-play::after{border-left-color:#fff}
+.spot-text{display:flex;flex-direction:column;position:relative}
+.spot-text strong{font-family:var(--serif);font-size:1.15rem}
+.spot-text small{color:var(--muted);font-size:.82rem}
+@media(min-width:640px){.spot-grid{grid-template-columns:repeat(2,1fr)}}
+
+
+/* Logo dorado y carrusel */
+.hero-logo{margin:0 0 10px;line-height:0;text-shadow:none;letter-spacing:0}
+.hero-logo img{display:block;margin:0 auto;width:min(86vw,540px);height:auto;filter:drop-shadow(0 6px 28px rgba(212,175,55,.28))}
+
+@media(min-width:860px){
+  .nav-links{display:flex}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .tracks{grid-template-columns:repeat(2,1fr)}
+  .guests-grid{grid-template-columns:1fr 1fr}
+  .worlds{grid-template-columns:repeat(6,1fr)}
+  .world,.world:first-child{grid-column:span 2;min-height:190px}
+  .world:nth-child(1),.world:nth-child(2){grid-column:span 3}
+  .cta2{grid-template-columns:1fr 1fr}
+  .rail{flex-wrap:wrap;overflow:visible;margin:0;padding:0;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="schedule-bar" data-i18n="schedule">
+  ESTRENOS SEMANALES · <strong>MARTES:</strong> Cápsula Spotlight (1:00–1:30 min) · <strong>VIERNES:</strong> Quinteto Oficial (3:00–4:00 min)
+</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#inicio" aria-label="K!THARA inicio">K<b>!</b>THARA</a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#ensamble" data-i18n="nav_quintet">Quinteto</a>
+      <a href="#spotlight" data-i18n="nav_spotlight">Spotlight</a>
+      <a href="#licencias" data-i18n="nav_licenses">Descargas y Alianzas</a>
+    </nav>
+
+    <div class="controls">
+      <select id="langSelect" class="lang-select" aria-label="Idioma / Language">
+        <option value="es">ES · Español</option>
+        <option value="en">EN · English</option>
+        <option value="fr">FR · Français</option>
+        <option value="pt">PT · Português</option>
+      </select>
+
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Cambiar tema">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel" data-i18n="theme_light">Claro</span>
+      </button>
+
+      <a class="btn btn-line btn-sm" href="https://www.tiktok.com/@kithara.online" target="_blank" rel="noopener">TikTok</a>
+      <a class="btn btn-gold btn-sm" href="https://www.youtube.com/@kithara.online?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-head">
+        <span class="badge-top" data-i18n="hero_badge">100 % Instrumental · Electric Strings &amp; Electronic Fusion</span>
+        <h1 class="hero-logo"><img src="https://i.ibb.co/xtwrjgFL/LOGO-DORADO.png" alt="K!THARA" referrerpolicy="no-referrer"></h1>
+        <p class="lema">Electric Strings. Infinite Sound.</p>
+        <p class="tag">FIVE SOULS · ONE SOUND · INFINITE ENERGY</p>
+      </div>
+
+      <div class="video">
+        <iframe referrerpolicy="strict-origin-when-cross-origin" src="https://player.vimeo.com/video/1255372548?h=97c91d8356&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" title="K!THARA · Video principal" frameborder="0" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+
+      <div class="cta">
+        <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSfhnntFwQ7g2bXkaJYlDfyGvERn8rm_20BO3fiLi5Kdfri6pQ/viewform" target="_blank" rel="noopener" data-i18n="cta_request">Solicitar pistas / Descargas</a>
+        <a class="btn btn-blue" href="#spotlight" data-i18n="cta_catalog">Ver Spotlight</a>
+        <a class="btn btn-line" href="#ensamble" data-i18n="cta_quintet">Conocer al quinteto</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card"><strong data-i18n="stat1_t">5 Oficiales</strong><span data-i18n="stat1_d">Quinteto permanente de cuerdas</span></div>
+        <div class="stat-card"><strong data-i18n="stat2_t">2 Formatos</strong><span data-i18n="stat2_d">3–4 min Quinteto · 1–1:30 min Invitadas</span></div>
+        <div class="stat-card"><strong data-i18n="stat3_t">Sin Voz</strong><span data-i18n="stat3_d">100 % instrumental para creación</span></div>
+        <div class="stat-card"><strong data-i18n="stat4_t">0 % Strikes</strong><span data-i18n="stat4_d">Alianzas directas y uso seguro</span></div>
+      </div>
+    </div>
+  </section>
+
+    <section id="ensamble">
+    <div class="wrap">
+      <h2 data-i18n="quintet_title">El Quinteto Oficial</h2>
+      <p class="sub" data-i18n="quintet_sub">Núcleo permanente de K!THARA: cuatro violines eléctricos y un violonchelo central. Identidad visual estable bajo curaduría y dirección artística humana.</p>
+      <figure class="group-photo">
+        <img src="https://i.ibb.co/fV3YRhnP/K-THARA.jpg" alt="K!THARA · Electric String Quintet" loading="lazy" referrerpolicy="no-referrer">
+      </figure>
+      <div class="rail">
+        <article class="member" style="--c:#2F4BA8">
+          <div class="ph"><span>A</span><img src="https://i.ibb.co/BKdCmpmz/AKIRA.jpg" alt="AKIRA" loading="lazy" referrerpolicy="no-referrer"></div>
+          <div class="info"><h3>Akira</h3><p class="rol" data-i18n="akira_role">Violín eléctrico · Precisión rítmica</p><p data-i18n="akira_quote">“Velocidad y corte electrónico en cada compás.”</p></div>
+        </article>
+        <article class="member" style="--c:#E6B796">
+          <div class="ph"><span>A</span><img src="https://i.ibb.co/39kGkm92/ALEXIA.jpg" alt="ALEXIA" loading="lazy" referrerpolicy="no-referrer"></div>
+          <div class="info"><h3>Alexia</h3><p class="rol" data-i18n="alexia_role">Violín eléctrico · Líneas melódicas</p><p data-i18n="alexia_quote">“Elegancia clásica impulsada por el pulso house.”</p></div>
+        </article>
+        <article class="member center" style="--c:#D4AF37">
+          <div class="ph"><span>S</span><img src="https://i.ibb.co/Y7Vp8jL8/SOFIA.jpg" alt="SOFIA" loading="lazy" referrerpolicy="no-referrer"></div>
+          <div class="info"><h3>Sofía</h3><p class="rol" data-i18n="sofia_role">Violonchelo eléctrico · Centro del grupo</p><p data-i18n="sofia_quote">“La gravedad armónica que sostiene toda la energía.”</p></div>
+        </article>
+        <article class="member" style="--c:#B8602E">
+          <div class="ph"><span>V</span><img src="https://i.ibb.co/hJTbJLMv/VALENTIVA.jpg" alt="VALENTINA" loading="lazy" referrerpolicy="no-referrer"></div>
+          <div class="info"><h3>Valentina</h3><p class="rol" data-i18n="valentina_role">Violín eléctrico · Fuerza escénica</p><p data-i18n="valentina_quote">“Cada drop nace del impacto de las cuerdas.”</p></div>
+        </article>
+        <article class="member" style="--c:#7A4FC9">
+          <div class="ph"><span>M</span><img src="https://i.ibb.co/VWX3xVZM/MEI.jpg" alt="MEI" loading="lazy" referrerpolicy="no-referrer"></div>
+          <div class="info"><h3>Mei</h3><p class="rol" data-i18n="mei_role">Violín eléctrico · Texturas y armonía</p><p data-i18n="mei_quote">“Cinco almas conectadas en una misma frecuencia.”</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+    <section id="spotlight" class="section-alt">
+    <div class="wrap">
+      <h2 data-i18n="spot_title">Cápsulas Spotlight (1:00 – 1:30 min)</h2>
+      <p class="sub" data-i18n="spot_sub">Formato vertical diseñado para TikTok y YouTube Shorts: una instrumentista o grupo de bailarinas invitadas en primer plano sin saturar la escena.</p>
+      <div class="spot-grid">
+        <a class="spot-btn" href="https://www.youtube.com/shorts/vO-wLCEOtWU" target="_blank" rel="noopener">
+          <span class="spot-play" aria-hidden="true"></span>
+          <span class="spot-text"><strong>Spotlight 1</strong><small>YouTube Shorts</small></span>
+        </a>
+        <a class="spot-btn" href="https://www.youtube.com/shorts/K9TMSBLIyjU" target="_blank" rel="noopener">
+          <span class="spot-play" aria-hidden="true"></span>
+          <span class="spot-text"><strong>Spotlight 2</strong><small>YouTube Shorts</small></span>
+        </a>
+        <a class="spot-btn" href="https://www.youtube.com/shorts/ZhEo2whlWTM" target="_blank" rel="noopener">
+          <span class="spot-play" aria-hidden="true"></span>
+          <span class="spot-text"><strong>Spotlight 3</strong><small>YouTube Shorts</small></span>
+        </a>
+        <a class="spot-btn" href="https://www.youtube.com/shorts/R_wiIOZhaPk" target="_blank" rel="noopener">
+          <span class="spot-play" aria-hidden="true"></span>
+          <span class="spot-text"><strong>Spotlight 4</strong><small>YouTube Shorts</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+    <section id="worlds">
+    <div class="wrap">
+      <h2 data-i18n="worlds_title">Mundos Visuales</h2>
+      <p class="sub" data-i18n="worlds_sub">Cinco atmósferas estéticas adaptadas a cada fusión musical, manteniendo siempre reconocibles a las cinco integrantes.</p>
+      <div class="worlds">
+        <div class="world" style="--c:#D4AF37;--img:url('https://i.ibb.co/sJwVM6cg/europa-01.jpg')"><h3>Europe</h3><span data-i18n="w_europe">Alta costura, oro y cuerdas sinfónicas</span></div>
+        <div class="world" style="--c:#27D3E6;--img:url('https://i.ibb.co/5X1fsZJd/asia-02.jpg')"><h3>Asia</h3><span data-i18n="w_asia">Futurismo neón, koto y precisión rítmica</span></div>
+        <div class="world" style="--c:#4B3FA8;--img:url('https://i.ibb.co/zTT7sZQL/cosplay-03.jpg')"><h3>Cosplay</h3><span data-i18n="w_cosplay">Fantasía épica y escenografía teatral</span></div>
+        <div class="world" style="--c:#8A5CF6;--img:url('https://i.ibb.co/zTrJxGdX/Aether-04.jpg')"><h3>Aether</h3><span data-i18n="w_aether">Atmósferas luminosas, arpa y cosmos</span></div>
+        <div class="world" style="--c:#6b5a1c;--img:url('https://i.ibb.co/chgxfSGH/especial-05.jpg')"><h3>Special</h3><span data-i18n="w_special">Espectáculos de festival y colaboraciones</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="licencias" class="section-alt">
+    <div class="wrap">
+      <h2 data-i18n="lic_title">Licencias, Colaboración y Donación</h2>
+      <p class="sub" data-i18n="lic_sub">Esquema directo y transparente: apoya el proyecto por PayPal, coordina una colaboración creativa o solicita una licencia según el uso de tu proyecto.</p>
+      <div class="cta2">
+        <div class="box featured">
+          <div>
+            <h3 data-i18n="box_lic_title">Licencias y Solicitud de Pistas</h3>
+            <p data-i18n="box_lic_p">¿Quieres usar nuestras pistas instrumentales en videos, coreografías, juegos o proyectos audiovisuales?</p>
+            <ul>
+              <li data-i18n="box_lic_li1">Uso base o de muestra sujeto a condiciones claras, crédito y trazabilidad.</li>
+              <li data-i18n="box_lic_li2">Licenciamiento específico para usos comerciales, marcas o producciones a medida.</li>
+              <li data-i18n="box_lic_li3">Gestión directa sin intermediarios ni strikes automáticos.</li>
+            </ul>
+          </div>
+          <div class="box-btns">
+            <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSfhnntFwQ7g2bXkaJYlDfyGvERn8rm_20BO3fiLi5Kdfri6pQ/viewform" target="_blank" rel="noopener" data-i18n="box1_btn">Abrir Formulario de Solicitud</a>
+          </div>
+        </div>
+        <div class="box">
+          <div>
+            <h3 data-i18n="box_col_title">Colaboraciones</h3>
+            <p data-i18n="box_col_p">Canalizamos la mayoría de las alianzas como colaboración creativa con creadores, bailarines, canales y estudios.</p>
+            <ul>
+              <li data-i18n="box_col_li1">Intercambio creativo, mención/crédito mutuo y piezas sincronizadas.</li>
+              <li data-i18n="box_col_li2">Cápsulas y propuestas adaptadas al ritmo y estética de cada proyecto.</li>
+              <li data-i18n="box_col_li3">Coordinación ágil mediante el formulario o canales oficiales.</li>
+            </ul>
+          </div>
+          <div class="box-btns">
+            <a class="btn btn-line" href="https://docs.google.com/forms/d/e/1FAIpQLSfhnntFwQ7g2bXkaJYlDfyGvERn8rm_20BO3fiLi5Kdfri6pQ/viewform" target="_blank" rel="noopener" data-i18n="box_col_btn">Proponer Colaboración</a>
+            <a class="btn btn-line" href="https://www.tiktok.com/@kithara.online" target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </div>
+      </div>
+      <div class="box" style="margin-top:16px">
+        <div>
+          <h3 data-i18n="box_don_title">Donación · Apoyo Voluntario (PayPal)</h3>
+          <p data-i18n="box_don_p">Si disfrutas las pistas y cápsulas de K!THARA y deseas respaldar la producción musical y visual, puedes realizar una aportación voluntaria por PayPal.</p>
+        </div>
+        <div class="box-btns">
+          <a class="btn btn-blue" href="https://www.paypal.me/Anstret" target="_blank" rel="noopener" data-i18n="box_don_btn">Donar vía PayPal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a href="https://www.youtube.com/@kithara.online" target="_blank" rel="noopener">YouTube (@kithara.online)</a>
+      <a href="https://www.tiktok.com/@kithara.online" target="_blank" rel="noopener">TikTok (@kithara.online)</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfhnntFwQ7g2bXkaJYlDfyGvERn8rm_20BO3fiLi5Kdfri6pQ/viewform" target="_blank" rel="noopener" data-i18n="foot_req">Solicitud de Pistas</a>
+      <a href="#licencias" data-i18n="foot_lic">Licencias y Alianzas</a>
+      <a href="privacidad.html" data-i18n="foot_priv">Privacidad</a>
+      <a href="terminos.html" data-i18n="foot_terms">Términos y Condiciones</a>
+      <a href="mailto:estudioseag@gmail.com">estudioseag@gmail.com</a>
+    </div>
+    <p data-i18n="foot_legal">Obra musical, curaduría visual y dirección artística original de <strong>Á. G.</strong> Los personajes de K!THARA son avatares musicales desarrollados con herramientas de IA bajo dirección y edición humana verificada. © 2026 K!THARA · kithara.online</p>
+  </div>
+</footer>
+
+<script>
+const translations = {
+  es: {
+    schedule: 'ESTRENOS SEMANALES · <strong>MARTES:</strong> Cápsula Spotlight (1:00–1:30 min) · <strong>VIERNES:</strong> Quinteto Oficial (3:00–4:00 min)',
+    nav_quintet: 'Quinteto',
+    nav_catalog: 'Catálogo',
+    nav_spotlight: 'Spotlight',
+    nav_guests: 'Invitadas',
+    nav_licenses: 'Descargas y Alianzas',
+    theme_light: 'Claro',
+    theme_dark: 'Oscuro',
+    hero_badge: '100 % Instrumental · Electric Strings & Electronic Fusion',
+    hero_video_caption: 'Ver último lanzamiento del quinteto en @kithara.online',
+    cta_request: 'Solicitar pistas / Descargas',
+    cta_catalog: 'Ver Spotlight',
+    cta_quintet: 'Conocer al quinteto',
+    stat1_t: '5 Oficiales',
+    stat1_d: 'Quinteto permanente de cuerdas',
+    stat2_t: '2 Formatos',
+    stat2_d: '3–4 min Quinteto · 1–1:30 min Invitadas',
+    stat3_t: 'Sin Voz',
+    stat3_d: '100 % instrumental para creación',
+    stat4_t: '0 % Strikes',
+    stat4_d: 'Alianzas directas y uso seguro',
+    quintet_title: 'El Quinteto Oficial',
+    quintet_sub: 'Núcleo permanente de K!THARA: cuatro violines eléctricos y un violonchelo central. Identidad visual estable bajo curaduría y dirección artística humana.',
+    akira_role: 'Violín eléctrico · Precisión rítmica',
+    akira_quote: '“Velocidad y corte electrónico en cada compás.”',
+    alexia_role: 'Violín eléctrico · Líneas melódicas',
+    alexia_quote: '“Elegancia clásica impulsada por el pulso house.”',
+    sofia_role: 'Violonchelo eléctrico · Centro del grupo',
+    sofia_quote: '“La gravedad armónica que sostiene toda la energía.”',
+    valentina_role: 'Violín eléctrico · Fuerza escénica',
+    valentina_quote: '“Cada drop nace del impacto de las cuerdas.”',
+    mei_role: 'Violín eléctrico · Texturas y armonía',
+    mei_quote: '“Cinco almas conectadas en una misma frecuencia.”',
+    catalog_title: 'Catálogo Musical',
+    catalog_sub: 'Obras instrumentales organizadas por formato: composiciones completas del quinteto (3:00–4:00 min) y cápsulas Spotlight con instrumentistas invitadas (1:00–1:30 min).',
+    filter_all: 'Todos los temas',
+    filter_quintet: 'Quinteto (3–4 min)',
+    filter_spotlight: 'Spotlight Invitadas (1–1:30 min)',
+    badge_q1: 'Quinteto · ~3:00 min',
+    badge_q2: 'Quinteto · ~3:00 min',
+    badge_s1: 'Spotlight · Arpa',
+    badge_s2: 'Spotlight · Koto',
+    badge_s3: 'Spotlight · Acordeón',
+    badge_s4: 'Spotlight · Electro Swing',
+    t1_desc: 'Cinco intérpretes en escena: violín eléctrico, violonchelo, sintetizadores, guitarra rítmica y percusión electrónica en un clímax de festival.',
+    t2_desc: 'Arpegios cristalinos y glissandos de arpa de concierto como voz protagonista sobre un pulso house elegante y luminoso.',
+    t3_desc: 'Koto japonés líder con pasajes pentatónicos veloces, acompañado de texturas de guzheng, erhu y drops electrónicos de alto impacto.',
+    t4_desc: 'Fusión festiva y teatral de polka de Europa oriental y acordeón virtuoso con bombos electro house y bajadas de alta energía.',
+    t5_desc: 'Acordes brillantes de piano house, bajos analógicos y sintetizadores supersaw diseñados para coreografías dinámicas y edición de alto ritmo.',
+    t6_desc: 'Puente entre el swing clásico de salón, metales, piano stride y la pista electrónica moderna.',
+    btn_listen_yt: 'Escuchar en YouTube',
+    btn_listen: 'Escuchar',
+    btn_req_track: 'Solicitar pista',
+    spot_title: 'Cápsulas Spotlight (1:00 – 1:30 min)',
+    spot_sub: 'Formato vertical diseñado para TikTok y YouTube Shorts: una instrumentista o grupo de bailarinas invitadas en primer plano sin saturar la escena.',
+    guests_title: 'Artistas Invitadas (Instrumentos y Danza)',
+    guests_sub: 'El quinteto oficial nunca se sustituye; cada lanzamiento expande el universo sonoro y escénico mediante colaboraciones especiales.',
+    g_inst_title: 'Instrumentistas Invitadas',
+    g_inst_sub: 'Solistas que aportan timbres acústicos y tradicionales del mundo como voz líder.',
+    chip_harp: 'Arpa de Concierto',
+    chip_acc: 'Acordeón Folk',
+    chip_bagpipe: 'Gaita Celta',
+    chip_sax: 'Saxofón & Metales',
+    g_dance_title: 'Bailarinas Invitadas',
+    g_dance_sub: 'Coreografías diseñadas para dialogar con el BPM, los acentos rítmicos y cada época musical.',
+    chip_contemp: 'Contemporáneo',
+    chip_heels: 'Heels & Escena',
+    worlds_title: 'Mundos Visuales',
+    worlds_sub: 'Cinco atmósferas estéticas adaptadas a cada fusión musical, manteniendo siempre reconocibles a las cinco integrantes.',
+    w_europe: 'Alta costura, oro y cuerdas sinfónicas',
+    w_asia: 'Futurismo neón, koto y precisión rítmica',
+    w_cosplay: 'Fantasía épica y escenografía teatral',
+    w_aether: 'Atmósferas luminosas, arpa y cosmos',
+    w_special: 'Espectáculos de festival y colaboraciones',
+    lic_title: 'Licencias, Colaboración y Donación',
+    lic_sub: 'Esquema directo y transparente: apoya el proyecto por PayPal, coordina una colaboración creativa o solicita una licencia según el uso de tu proyecto.',
+    box1_title: 'Catálogo Freemium y Solicitud de Pistas',
+    box1_p: '¿Necesitas música instrumental con energía real y libre de bloqueos automáticos para tus videos, coreografías, videojuegos indie o podcasts?',
+    box1_li1: 'Acceso a pistas instrumentales seleccionadas en alta calidad.',
+    box1_li2: 'Solicitud directa de temas del catálogo o pedidos personalizados.',
+    box1_li3: 'Autorización clara y trazabilidad documentada sin copyright strikes.',
+    box1_btn: 'Abrir Formulario de Solicitud',
+    box2_title: 'Alianzas con Creadores y Estudios',
+    box2_p: 'Colaboramos directamente con canales de YouTube/TikTok, escuelas de danza, desarrolladores de videojuegos y marcas que buscan identidad sonora y visual.',
+    box2_li1: 'Licenciamiento directo respaldado por <strong>EAG Soluciones Legales</strong>.',
+    box2_li2: 'Producción de cápsulas musicales y visuales a medida bajo dirección humana.',
+    box2_li3: 'Proyectos educativos y culturales integrados.',
+    box_lic_title: 'Licencias y Solicitud de Pistas',
+    box_lic_p: '¿Quieres usar nuestras pistas instrumentales en videos, coreografías, juegos o proyectos audiovisuales?',
+    box_lic_li1: 'Uso base o de muestra sujeto a condiciones claras, crédito y trazabilidad.',
+    box_lic_li2: 'Licenciamiento específico para usos comerciales, marcas o producciones a medida.',
+    box_lic_li3: 'Gestión directa sin intermediarios ni strikes automáticos.',
+    box_col_title: 'Colaboraciones',
+    box_col_p: 'Canalizamos la mayoría de las alianzas como colaboración creativa con creadores, bailarines, canales y estudios.',
+    box_col_li1: 'Intercambio creativo, mención/crédito mutuo y piezas sincronizadas.',
+    box_col_li2: 'Cápsulas y propuestas adaptadas al ritmo y estética de cada proyecto.',
+    box_col_li3: 'Coordinación ágil mediante el formulario o canales oficiales.',
+    box_col_btn: 'Proponer Colaboración',
+    box_don_title: 'Donación · Apoyo Voluntario (PayPal)',
+    box_don_p: 'Si disfrutas las pistas y cápsulas de K!THARA y deseas respaldar la producción musical y visual, puedes realizar una aportación voluntaria por PayPal.',
+    box_don_btn: 'Donar vía PayPal',
+    foot_req: 'Solicitud de Pistas',
+    foot_lic: 'Licencias y Alianzas',
+    foot_priv: 'Privacidad',
+    foot_terms: 'Términos y Condiciones',
+    foot_legal: 'Obra musical, curaduría visual y dirección artística original de <strong>Á. G.</strong> Los personajes de K!THARA son avatares musicales desarrollados con herramientas de IA bajo dirección y edición humana verificada. © 2026 K!THARA · kithara.online'
+  },
+  en: {
+    schedule: 'WEEKLY RELEASES · <strong>TUESDAY:</strong> Spotlight Capsule (1:00–1:30 min) · <strong>FRIDAY:</strong> Official Quintet (3:00–4:00 min)',
+    nav_quintet: 'Quintet',
+    nav_catalog: 'Catalog',
+    nav_spotlight: 'Spotlight',
+    nav_guests: 'Guest Artists',
+    nav_licenses: 'Downloads & Partnerships',
+    theme_light: 'Light',
+    theme_dark: 'Dark',
+    hero_badge: '100% Instrumental · Electric Strings & Electronic Fusion',
+    hero_video_caption: 'Watch the latest quintet release on @kithara.online',
+    cta_request: 'Request Tracks / Downloads',
+    cta_catalog: 'Watch Spotlight',
+    cta_quintet: 'Meet the Quintet',
+    stat1_t: '5 Official',
+    stat1_d: 'Permanent electric string quintet',
+    stat2_t: '2 Formats',
+    stat2_d: '3–4 min Quintet · 1–1:30 min Guests',
+    stat3_t: 'No Vocals',
+    stat3_d: '100% instrumental for creators',
+    stat4_t: '0% Strikes',
+    stat4_d: 'Direct licensing & safe usage',
+    quintet_title: 'The Official Quintet',
+    quintet_sub: 'The permanent core of K!THARA: four electric violins and one central electric cello. Consistent visual identity under human artistic direction.',
+    akira_role: 'Electric Violin · Rhythmic Precision',
+    akira_quote: '“Speed and electronic sharpness in every bar.”',
+    alexia_role: 'Electric Violin · Melodic Lines',
+    alexia_quote: '“Classical elegance driven by the house pulse.”',
+    sofia_role: 'Electric Cello · Center of the Group',
+    sofia_quote: '“The harmonic gravity that holds all the energy.”',
+    valentina_role: 'Electric Violin · Stage Power',
+    valentina_quote: '“Every drop is born from the impact of strings.”',
+    mei_role: 'Electric Violin · Textures & Harmony',
+    mei_quote: '“Five souls connected on a single frequency.”',
+    catalog_title: 'Music Catalog',
+    catalog_sub: 'Instrumental works organized by format: full quintet compositions (3:00–4:00 min) and Spotlight capsules featuring guest instrumentalists (1:00–1:30 min).',
+    filter_all: 'All Tracks',
+    filter_quintet: 'Quintet (3–4 min)',
+    filter_spotlight: 'Guest Spotlight (1–1:30 min)',
+    badge_q1: 'Quintet · ~3:00 min',
+    badge_q2: 'Quintet · ~3:00 min',
+    badge_s1: 'Spotlight · Harp',
+    badge_s2: 'Spotlight · Koto',
+    badge_s3: 'Spotlight · Accordion',
+    badge_s4: 'Spotlight · Electro Swing',
+    t1_desc: 'Five performers on stage: electric violin, electric cello, synthesizers, rhythm guitar, and electronic percussion in a festival climax.',
+    t2_desc: 'Crystalline arpeggios and concert harp glissandos as the lead voice over an elegant, luminous melodic house pulse.',
+    t3_desc: 'Lead Japanese koto with rapid pentatonic runs, layered with guzheng, erhu textures, and high-impact electronic drops.',
+    t4_desc: 'Festive, theatrical fusion of Eastern European polka and virtuosic accordion with electro house kicks and high-energy drops.',
+    t5_desc: 'Bright piano house chords, analog basslines, and supersaw synthesizers crafted for dynamic choreography and high-tempo edits.',
+    t6_desc: 'A bridge between classic ballroom swing, brass, stride piano, and the modern electronic dancefloor.',
+    btn_listen_yt: 'Listen on YouTube',
+    btn_listen: 'Listen',
+    btn_req_track: 'Request Track',
+    spot_title: 'Spotlight Capsules (1:00 – 1:30 min)',
+    spot_sub: 'Vertical format crafted for TikTok and YouTube Shorts: one guest instrumentalist or dance crew front and center without visual clutter.',
+    guests_title: 'Guest Artists (Instruments & Dance)',
+    guests_sub: 'The official quintet is never replaced; every release expands our sonic and visual universe through special collaborations.',
+    g_inst_title: 'Guest Instrumentalists',
+    g_inst_sub: 'Soloists bringing acoustic and world traditional timbres as the leading voice.',
+    chip_harp: 'Concert Harp',
+    chip_acc: 'Folk Accordion',
+    chip_bagpipe: 'Celtic Bagpipes',
+    chip_sax: 'Saxophone & Brass',
+    g_dance_title: 'Guest Dancers',
+    g_dance_sub: 'Choreographies designed to converse with the BPM, rhythmic accents, and each musical era.',
+    chip_contemp: 'Contemporary',
+    chip_heels: 'Heels & Stage',
+    worlds_title: 'Visual Worlds',
+    worlds_sub: 'Five aesthetic atmospheres tailored to each musical fusion while keeping all five members instantly recognizable.',
+    w_europe: 'Haute couture, gold, and symphonic strings',
+    w_asia: 'Neon futurism, koto, and rhythmic precision',
+    w_cosplay: 'Epic fantasy and theatrical stage design',
+    w_aether: 'Luminous atmospheres, harp, and cosmos',
+    w_special: 'Festival spectacles and special collaborations',
+    lic_title: 'Licensing, Collaboration & Donations',
+    lic_sub: 'A direct and transparent model: support the project via PayPal, arrange a creative collaboration, or request a license based on how you will use the music.',
+    box1_title: 'Freemium Catalog & Track Requests',
+    box1_p: 'Need high-energy instrumental music free from automated claims for your videos, choreographies, indie games, or podcasts?',
+    box1_li1: 'Access to curated high-quality instrumental tracks.',
+    box1_li2: 'Direct requests for catalog tracks or custom compositions.',
+    box1_li3: 'Clear authorization and documented traceability with zero copyright strikes.',
+    box1_btn: 'Open Request Form',
+    box2_title: 'Creator & Studio Partnerships',
+    box2_p: 'We collaborate directly with YouTube/TikTok channels, dance academies, game developers, and brands seeking a distinct sonic and visual identity.',
+    box2_li1: 'Direct licensing backed by <strong>EAG Soluciones Legales</strong>.',
+    box2_li2: 'Custom music and visual capsule production under human direction.',
+    box2_li3: 'Integrated educational and cultural initiatives.',
+    box_lic_title: 'Licensing & Track Requests',
+    box_lic_p: 'Want to use our instrumental tracks in videos, choreographies, games, or audiovisual projects?',
+    box_lic_li1: 'Basic or sample use under clear conditions, credit, and traceability.',
+    box_lic_li2: 'Specific licensing for commercial uses, brands, or custom productions.',
+    box_lic_li3: 'Direct management with no middlemen and no automatic strikes.',
+    box_col_title: 'Collaborations',
+    box_col_p: 'Most partnerships are handled as creative collaborations with creators, dancers, channels, and studios.',
+    box_col_li1: 'Creative exchange, mutual mention/credit, and synchronized pieces.',
+    box_col_li2: 'Capsules and proposals adapted to the rhythm and aesthetic of each project.',
+    box_col_li3: 'Fast coordination through the form or official channels.',
+    box_col_btn: 'Propose a Collaboration',
+    box_don_title: 'Donation · Voluntary Support (PayPal)',
+    box_don_p: 'If you enjoy K!THARA tracks and capsules and want to support our musical and visual production, you can make a voluntary contribution via PayPal.',
+    box_don_btn: 'Donate via PayPal',
+    foot_req: 'Track Requests',
+    foot_lic: 'Licensing & Partnerships',
+    foot_priv: 'Privacy',
+    foot_terms: 'Terms & Conditions',
+    foot_legal: 'Original musical work, visual curation, and artistic direction by <strong>Á. G.</strong> K!THARA characters are musical avatars developed with AI tools under verified human direction and editing. © 2026 K!THARA · kithara.online'
+  },
+  fr: {
+    schedule: 'SORTIES HEBDOMADAIRES · <strong>MARDI :</strong> Capsule Spotlight (1:00–1:30 min) · <strong>VENDREDI :</strong> Quintette Officiel (3:00–4:00 min)',
+    nav_quintet: 'Quintette',
+    nav_catalog: 'Catalogue',
+    nav_spotlight: 'Spotlight',
+    nav_guests: 'Invitées',
+    nav_licenses: 'Téléchargements et Partenariats',
+    theme_light: 'Clair',
+    theme_dark: 'Sombre',
+    hero_badge: '100 % Instrumental · Cordes Électriques & Fusion Électronique',
+    hero_video_caption: 'Voir la dernière sortie du quintette sur @kithara.online',
+    cta_request: 'Demander des pistes / Téléchargements',
+    cta_catalog: 'Voir Spotlight',
+    cta_quintet: 'Découvrir le quintette',
+    stat1_t: '5 Officielles',
+    stat1_d: 'Quintette permanent à cordes électriques',
+    stat2_t: '2 Formats',
+    stat2_d: '3–4 min Quintette · 1–1:30 min Invitées',
+    stat3_t: 'Sans Voix',
+    stat3_d: '100 % instrumental pour créateurs',
+    stat4_t: '0 % Strikes',
+    stat4_d: 'Licences directes et utilisation sûre',
+    quintet_title: 'Le Quintette Officiel',
+    quintet_sub: 'Noyau permanent de K!THARA : quatre violons électriques et un violoncelle central. Identité visuelle stable sous direction artistique humaine.',
+    akira_role: 'Violon électrique · Précision rythmique',
+    akira_quote: '« Vitesse et précision électronique à chaque mesure. »',
+    alexia_role: 'Violon électrique · Lignes mélodiques',
+    alexia_quote: '« L’élégance classique propulsée par le rythme house. »',
+    sofia_role: 'Violoncelle électrique · Centre du groupe',
+    sofia_quote: '« La gravité harmonique qui soutient toute l’énergie. »',
+    valentina_role: 'Violon électrique · Puissance scénique',
+    valentina_quote: '« Chaque drop naît de l’impact des cordes. »',
+    mei_role: 'Violon électrique · Textures et harmonie',
+    mei_quote: '« Cinq âmes connectées sur une même fréquence. »',
+    catalog_title: 'Catalogue Musical',
+    catalog_sub: 'Œuvres instrumentales organisées par format : compositions complètes du quintette (3:00–4:00 min) et capsules Spotlight avec solistes invitées (1:00–1:30 min).',
+    filter_all: 'Tous les morceaux',
+    filter_quintet: 'Quintette (3–4 min)',
+    filter_spotlight: 'Spotlight Invitées (1–1:30 min)',
+    badge_q1: 'Quintette · ~3:00 min',
+    badge_q2: 'Quintette · ~3:00 min',
+    badge_s1: 'Spotlight · Harpe',
+    badge_s2: 'Spotlight · Koto',
+    badge_s3: 'Spotlight · Accordéon',
+    badge_s4: 'Spotlight · Electro Swing',
+    t1_desc: 'Cinq musiciennes sur scène : violon électrique, violoncelle, synthétiseurs, guitare rythmique et percussions électroniques dans un final de festival.',
+    t2_desc: 'Arpèges cristallins et glissandos de harpe de concert en voix principale sur un rythme melodic house élégant et lumineux.',
+    t3_desc: 'Koto japonais principal aux passages pentatoniques rapides, accompagné de textures de guzheng, erhu et drops électroniques puissants.',
+    t4_desc: 'Fusion festive et théâtrale de polka d’Europe de l’Est et d’accordéon virtuose avec kicks electro house et montées énergiques.',
+    t5_desc: 'Accords lumineux de piano house, basses analogiques et synthétiseurs supersaw conçus pour des chorégraphies dynamiques.',
+    t6_desc: 'Un pont entre le swing classique de salon, les cuivres, le piano stride et la piste électronique moderne.',
+    btn_listen_yt: 'Écouter sur YouTube',
+    btn_listen: 'Écouter',
+    btn_req_track: 'Demander la piste',
+    spot_title: 'Capsules Spotlight (1:00 – 1:30 min)',
+    spot_sub: 'Format vertical conçu pour TikTok et YouTube Shorts : une instrumentiste ou un groupe de danseuses invitées au premier plan sans saturer la scène.',
+    guests_title: 'Artistes Invitées (Instruments et Danse)',
+    guests_sub: 'Le quintette officiel n’est jamais remplacé ; chaque sortie élargit notre univers sonore et scénique grâce à des collaborations spéciales.',
+    g_inst_title: 'Instrumentistes Invitées',
+    g_inst_sub: 'Des solistes apportant des timbres acoustiques et traditionnels du monde en voix principale.',
+    chip_harp: 'Harpe de Concert',
+    chip_acc: 'Accordéon Folk',
+    chip_bagpipe: 'Cornemuse Celtique',
+    chip_sax: 'Saxophone & Cuivres',
+    g_dance_title: 'Danseuses Invitées',
+    g_dance_sub: 'Des chorégraphies conçues pour dialoguer avec le BPM, les accents rythmiques et chaque époque musicale.',
+    chip_contemp: 'Contemporain',
+    chip_heels: 'Heels & Scène',
+    worlds_title: 'Mondes Visuels',
+    worlds_sub: 'Cinq atmosphères esthétiques adaptées à chaque fusion musicale tout en gardant les cinq membres toujours reconnaissables.',
+    w_europe: 'Haute couture, or et cordes symphoniques',
+    w_asia: 'Futurisme néon, koto et précision rythmique',
+    w_cosplay: 'Fantaisie épique et scénographie théâtrale',
+    w_aether: 'Atmosphères lumineuses, harpe et cosmos',
+    w_special: 'Spectacles de festival et collaborations',
+    lic_title: 'Licences, Collaboration et Dons',
+    lic_sub: 'Un modèle direct et transparent : soutenez le projet via PayPal, proposez une collaboration créative ou demandez une licence selon l’usage de votre projet.',
+    box1_title: 'Catalogue Freemium et Demande de Pistes',
+    box1_p: 'Besoin d’une musique instrumentale énergique et sans blocages automatiques pour vos vidéos, chorégraphies, jeux vidéo indés ou podcasts ?',
+    box1_li1: 'Accès à une sélection de pistes instrumentales en haute qualité.',
+    box1_li2: 'Demande directe de morceaux du catalogue ou créations sur mesure.',
+    box1_li3: 'Autorisation claire et traçabilité documentée sans copyright strikes.',
+    box1_btn: 'Ouvrir le Formulaire de Demande',
+    box2_title: 'Partenariats Créateurs et Studios',
+    box2_p: 'Nous collaborons directement avec des chaînes YouTube/TikTok, écoles de danse, développeurs de jeux et marques en quête d’identité sonore.',
+    box2_li1: 'Licence directe soutenue par <strong>EAG Soluciones Legales</strong>.',
+    box2_li2: 'Production de capsules musicales et visuelles sur mesure sous direction humaine.',
+    box2_li3: 'Projets éducatifs et culturels intégrés.',
+    box_lic_title: 'Licences et Demande de Pistes',
+    box_lic_p: 'Vous souhaitez utiliser nos pistes instrumentales dans des vidéos, chorégraphies, jeux ou projets audiovisuels ?',
+    box_lic_li1: 'Usage de base ou d’échantillon soumis à des conditions claires, crédit et traçabilité.',
+    box_lic_li2: 'Licence spécifique pour les usages commerciaux, marques ou productions sur mesure.',
+    box_lic_li3: 'Gestion directe sans intermédiaires ni strikes automatiques.',
+    box_col_title: 'Collaborations',
+    box_col_p: 'La plupart des partenariats prennent la forme d’une collaboration créative avec des créateurs, danseurs, chaînes et studios.',
+    box_col_li1: 'Échange créatif, mention/crédit mutuel et pièces synchronisées.',
+    box_col_li2: 'Capsules et propositions adaptées au rythme et à l’esthétique de chaque projet.',
+    box_col_li3: 'Coordination rapide via le formulaire ou les canaux officiels.',
+    box_col_btn: 'Proposer une collaboration',
+    box_don_title: 'Don · Soutien volontaire (PayPal)',
+    box_don_p: 'Si vous aimez les pistes et capsules de K!THARA et souhaitez soutenir la production musicale et visuelle, vous pouvez faire un don volontaire via PayPal.',
+    box_don_btn: 'Faire un don via PayPal',
+    foot_req: 'Demande de Pistes',
+    foot_lic: 'Licences et Partenariats',
+    foot_priv: 'Confidentialité',
+    foot_terms: 'Conditions d’utilisation',
+    foot_legal: 'Œuvre musicale, curation visuelle et direction artistique originales de <strong>Á. G.</strong> Les personnages de K!THARA sont des avatars musicaux créés avec des outils d’IA sous direction et édition humaine vérifiée. © 2026 K!THARA · kithara.online'
+  },
+  pt: {
+    schedule: 'LANÇAMENTOS SEMANAIS · <strong>TERÇA:</strong> Cápsula Spotlight (1:00–1:30 min) · <strong>SEXTA:</strong> Quinteto Oficial (3:00–4:00 min)',
+    nav_quintet: 'Quinteto',
+    nav_catalog: 'Catálogo',
+    nav_spotlight: 'Spotlight',
+    nav_guests: 'Convidadas',
+    nav_licenses: 'Downloads e Parcerias',
+    theme_light: 'Claro',
+    theme_dark: 'Escuro',
+    hero_badge: '100% Instrumental · Cordas Elétricas & Fusão Eletrônica',
+    hero_video_caption: 'Assista ao último lançamento do quinteto em @kithara.online',
+    cta_request: 'Solicitar faixas / Downloads',
+    cta_catalog: 'Ver Spotlight',
+    cta_quintet: 'Conhecer o quinteto',
+    stat1_t: '5 Oficiais',
+    stat1_d: 'Quinteto permanente de cordas',
+    stat2_t: '2 Formatos',
+    stat2_d: '3–4 min Quinteto · 1–1:30 min Convidadas',
+    stat3_t: 'Sem Voz',
+    stat3_d: '100% instrumental para criação',
+    stat4_t: '0% Strikes',
+    stat4_d: 'Parcerias diretas e uso seguro',
+    quintet_title: 'O Quinteto Oficial',
+    quintet_sub: 'Núcleo permanente do K!THARA: quatro violinos elétricos e um violoncelo central. Identidade visual estável sob curadoria e direção artística humana.',
+    akira_role: 'Violino elétrico · Precisão rítmica',
+    akira_quote: '“Velocidade e corte eletrônico em cada compasso.”',
+    alexia_role: 'Violino elétrico · Linhas melódicas',
+    alexia_quote: '“Elegância clássica impulsionada pelo pulso house.”',
+    sofia_role: 'Violoncelo elétrico · Centro do grupo',
+    sofia_quote: '“A gravidade harmônica que sustenta toda a energia.”',
+    valentina_role: 'Violino elétrico · Força cênica',
+    valentina_quote: '“Cada drop nasce do impacto das cordas.”',
+    mei_role: 'Violino elétrico · Texturas e harmonia',
+    mei_quote: '“Cinco almas conectadas na mesma frequência.”',
+    catalog_title: 'Catálogo Musical',
+    catalog_sub: 'Obras instrumentais organizadas por formato: composições completas do quinteto (3:00–4:00 min) e cápsulas Spotlight com instrumentistas convidadas (1:00–1:30 min).',
+    filter_all: 'Todas as faixas',
+    filter_quintet: 'Quinteto (3–4 min)',
+    filter_spotlight: 'Spotlight Convidadas (1–1:30 min)',
+    badge_q1: 'Quinteto · ~3:00 min',
+    badge_q2: 'Quinteto · ~3:00 min',
+    badge_s1: 'Spotlight · Harpa',
+    badge_s2: 'Spotlight · Koto',
+    badge_s3: 'Spotlight · Acordeão',
+    badge_s4: 'Spotlight · Electro Swing',
+    t1_desc: 'Cinco artistas no palco: violino elétrico, violoncelo, sintetizadores, guitarra rítmica e percussão eletrônica em um clímax de festival.',
+    t2_desc: 'Arpejos cristalinos e glissandos de harpa de concerto como voz principal sobre um pulso melodic house elegante e luminoso.',
+    t3_desc: 'Koto japonês principal com passagens pentatônicas velozes, acompanhado de texturas de guzheng, erhu e drops eletrônicos de alto impacto.',
+    t4_desc: 'Fusão festiva e teatral de polca do Leste Europeu e acordeão virtuoso com bumbos electro house e viradas de alta energia.',
+    t5_desc: 'Acordes brilhantes de piano house, baixos analógicos e sintetizadores supersaw criados para coreografias dinâmicas e edições rápidas.',
+    t6_desc: 'Ponte entre o swing clássico de salão, metais, piano stride e a pista eletrônica moderna.',
+    btn_listen_yt: 'Ouvir no YouTube',
+    btn_listen: 'Ouvir',
+    btn_req_track: 'Solicitar faixa',
+    spot_title: 'Cápsulas Spotlight (1:00 – 1:30 min)',
+    spot_sub: 'Formato vertical criado para TikTok e YouTube Shorts: uma instrumentista ou grupo de dançarinas convidadas em primeiro plano sem saturar a cena.',
+    guests_title: 'Artistas Convidadas (Instrumentos e Dança)',
+    guests_sub: 'O quinteto oficial nunca é substituído; cada lançamento expande o universo sonoro e cênico por meio de colaborações especiais.',
+    g_inst_title: 'Instrumentistas Convidadas',
+    g_inst_sub: 'Solistas que trazem timbres acústicos e tradicionais do mundo como voz principal.',
+    chip_harp: 'Harpa de Concerto',
+    chip_acc: 'Acordeão Folk',
+    chip_bagpipe: 'Gaita de Foles Celta',
+    chip_sax: 'Saxofone & Metais',
+    g_dance_title: 'Dançarinas Convidadas',
+    g_dance_sub: 'Coreografias criadas para dialogar com o BPM, os acentos rítmicos e cada época musical.',
+    chip_contemp: 'Contemporâneo',
+    chip_heels: 'Heels & Palco',
+    worlds_title: 'Mundos Visuais',
+    worlds_sub: 'Cinco atmosferas estéticas adaptadas a cada fusão musical, mantendo sempre reconhecíveis as cinco integrantes.',
+    w_europe: 'Alta-costura, ouro e cordas sinfônicas',
+    w_asia: 'Futurismo neon, koto e precisão rítmica',
+    w_cosplay: 'Fantasia épica e cenografia teatral',
+    w_aether: 'Atmosferas luminosas, harpa e cosmos',
+    w_special: 'Espetáculos de festival e colaborações',
+    lic_title: 'Licenças, Colaboração e Doações',
+    lic_sub: 'Modelo direto e transparente: apoie o projeto pelo PayPal, combine uma colaboração criativa ou solicite uma licença conforme o uso do seu projeto.',
+    box1_title: 'Catálogo Freemium e Solicitação de Faixas',
+    box1_p: 'Precisa de música instrumental com energia real e livre de bloqueios automáticos para seus vídeos, coreografias, jogos indie ou podcasts?',
+    box1_li1: 'Acesso a faixas instrumentais selecionadas em alta qualidade.',
+    box1_li2: 'Solicitação direta de temas do catálogo ou encomendas personalizadas.',
+    box1_li3: 'Autorização clara e rastreabilidade documentada sem copyright strikes.',
+    box1_btn: 'Abrir Formulário de Solicitação',
+    box2_title: 'Parcerias com Criadores e Estúdios',
+    box2_p: 'Colaboramos diretamente com canais do YouTube/TikTok, escolas de dança, desenvolvedores de jogos e marcas que buscam identidade sonora e visual.',
+    box2_li1: 'Licenciamento direto respaldado por <strong>EAG Soluciones Legales</strong>.',
+    box2_li2: 'Produção de cápsulas musicais e visuais sob medida com direção humana.',
+    box2_li3: 'Projetos educativos e culturais integrados.',
+    box_lic_title: 'Licenças e Solicitação de Faixas',
+    box_lic_p: 'Quer usar nossas faixas instrumentais em vídeos, coreografias, jogos ou projetos audiovisuais?',
+    box_lic_li1: 'Uso básico ou de amostra sujeito a condições claras, crédito e rastreabilidade.',
+    box_lic_li2: 'Licenciamento específico para usos comerciais, marcas ou produções sob medida.',
+    box_lic_li3: 'Gestão direta, sem intermediários e sem strikes automáticos.',
+    box_col_title: 'Colaborações',
+    box_col_p: 'A maioria das parcerias é tratada como colaboração criativa com criadores, dançarinos, canais e estúdios.',
+    box_col_li1: 'Intercâmbio criativo, menção/crédito mútuo e peças sincronizadas.',
+    box_col_li2: 'Cápsulas e propostas adaptadas ao ritmo e à estética de cada projeto.',
+    box_col_li3: 'Coordenação ágil pelo formulário ou canais oficiais.',
+    box_col_btn: 'Propor Colaboração',
+    box_don_title: 'Doação · Apoio Voluntário (PayPal)',
+    box_don_p: 'Se você curte as faixas e cápsulas do K!THARA e quer apoiar a produção musical e visual, pode fazer uma contribuição voluntária pelo PayPal.',
+    box_don_btn: 'Doar via PayPal',
+    foot_req: 'Solicitação de Faixas',
+    foot_lic: 'Licenças e Parcerias',
+    foot_priv: 'Privacidade',
+    foot_terms: 'Termos e Condições',
+    foot_legal: 'Obra musical, curadoria visual e direção artística original de <strong>Á. G.</strong> Os personagens de K!THARA são avatares musicais desenvolvidos com ferramentas de IA sob direção e edição humana verificada. © 2026 K!THARA · kithara.online'
+  }
+};
+
+const htmlEl = document.documentElement;
+const langSelect = document.getElementById('langSelect');
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+const themeLabel = document.getElementById('themeLabel');
+
+function safeGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function safeSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+const hasLang = (l) => typeof l === 'string' && Object.prototype.hasOwnProperty.call(translations, l);
+let currentLang = hasLang(safeGet('kithara_lang')) ? safeGet('kithara_lang') : 'es';
+let currentTheme = safeGet('kithara_theme') === 'light' ? 'light' : 'dark';
+
+function applyLanguage(lang) {
+  currentLang = hasLang(lang) ? lang : 'es';
+  safeSet('kithara_lang', currentLang);
+  htmlEl.setAttribute('lang', currentLang);
+  langSelect.value = currentLang;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[currentLang][key]) {
+      el.innerHTML = translations[currentLang][key];
+    }
+  });
+  updateThemeButton();
+}
+
+function updateThemeButton() {
+  const dict = translations[currentLang];
+  if (currentTheme === 'dark') {
+    themeIcon.textContent = '☀️';
+    themeLabel.textContent = dict.theme_light;
+  } else {
+    themeIcon.textContent = '🌙';
+    themeLabel.textContent = dict.theme_dark;
+  }
+}
+
+function applyTheme(theme) {
+  currentTheme = (theme === 'light') ? 'light' : 'dark';
+  safeSet('kithara_theme', currentTheme);
+  htmlEl.setAttribute('data-theme', currentTheme);
+  updateThemeButton();
+}
+
+langSelect.addEventListener('change', (e) => applyLanguage(e.target.value));
+themeToggle.addEventListener('click', () => {
+  applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+});
+
+// Inicializar idioma y tema
+applyTheme(currentTheme);
+applyLanguage(currentLang);
+
+// Filtro interactivo del catálogo (Quinteto vs. Spotlight)
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.track').forEach(card => {
+      card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+    });
+  });
+});
+
+</script>
+
+</body>
+</html>
